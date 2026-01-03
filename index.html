@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Management System - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper">
+            <div class="login-left">
+                <div class="brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Academy Portal</h1>
+                </div>
+                <p>Welcome back! Please login to your account to continue.</p>
+            </div>
+            <div class="login-right">
+                <div class="role-switcher">
+                    <button class="role-btn active" data-role="student">
+                        <i class="fas fa-user-graduate"></i> Student
+                    </button>
+                    <button class="role-btn" data-role="faculty">
+                        <i class="fas fa-chalkboard-teacher"></i> Faculty
+                    </button>
+                    <button class="role-btn" data-role="parent">
+                        <i class="fas fa-user-friends"></i> Parent
+                    </button>
+                    <button class="role-btn" data-role="admin">
+                        <i class="fas fa-user-shield"></i> Admin
+                    </button>
+                </div>
+
+                <div class="login-header">
+                    <h2 id="form-title">Student Login</h2>
+                    <p>Enter your credentials to access your dashboard.</p>
+                </div>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username / ID</label>
+                        <div class="input-field">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder="Enter your ID" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-pass">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">Login</button>
+                    
+                    <!-- Hidden field to store selected role -->
+                    <input type="hidden" id="selected-role" name="role" value="student">
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
