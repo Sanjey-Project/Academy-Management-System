@@ -252,6 +252,35 @@ body::before {
     background: var(--primary-hover);
 }
 
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.register-btn:hover {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
 @media (max-width: 768px) {
     .login-wrapper {
         flex-direction: column;

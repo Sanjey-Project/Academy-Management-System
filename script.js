@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const formTitle = document.getElementById('form-title');
     const selectedRoleInput = document.getElementById('selected-role');
     const loginForm = document.getElementById('login-form');
+    const registerBtn = document.getElementById('register-btn');
 
     // Role switching logic
     roleBtns.forEach(btn => {
@@ -15,9 +16,16 @@ document.addEventListener('DOMContentLoaded', () => {
             // Update form context
             const role = btn.dataset.role;
             const roleName = btn.innerText;
-            
+
             formTitle.textContent = `${roleName} Login`;
             selectedRoleInput.value = role;
+
+            // Show/Hide Register button
+            if (role === 'admin') {
+                registerBtn.classList.remove('hidden');
+            } else {
+                registerBtn.classList.add('hidden');
+            }
 
             // Optional: Add visual feedback - e.g., change button color based on role
             // This can be expanded if different roles need distinctive colors
@@ -27,14 +35,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Form submission handling
     loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        
+
         const role = selectedRoleInput.value;
         const username = document.getElementById('username').value;
-        
+
         // Simulating login process
         const btn = document.querySelector('.login-btn');
         const originalText = btn.innerText;
-        
+
         btn.innerText = 'Logging in...';
         btn.disabled = true;
         btn.style.opacity = '0.7';
@@ -45,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.innerText = originalText;
             btn.disabled = false;
             btn.style.opacity = '1';
-            
+
             // Here you would redirect or submit to actual backend
         }, 1500);
     });
